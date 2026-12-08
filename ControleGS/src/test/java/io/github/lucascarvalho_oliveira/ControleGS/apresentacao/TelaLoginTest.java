@@ -37,7 +37,7 @@ class TelaLoginTest {
 
     @Test
     void loginValidoAbreTelaInicial() {
-        entrar("operador", "Gs@Operador2026");
+        entrar("operador", "Operador@2026");
 
         assertEquals("Operador", driver.findElement(By.id("usuario")).getText());
         assertTrue(driver.getCurrentUrl().endsWith("inicio.php"));

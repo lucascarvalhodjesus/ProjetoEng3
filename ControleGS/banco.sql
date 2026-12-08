@@ -52,7 +52,7 @@ create table etapa (
 );
 
 insert into usuario (nome, login, senha_hash, turno) values
-    ('Operador', 'operador', crypt('Gs@Operador2026', gen_salt('bf')), 'A');
+    ('Operador', 'operador', crypt('Operador@2026', gen_salt('bf')), 'A');
 
 insert into tulha (codigo, descricao) values
     ('T-01', 'Caixa 1 - linha 1'),

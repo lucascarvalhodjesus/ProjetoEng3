@@ -105,7 +105,7 @@ class TelaConsultaTest {
     private void prepararLote() {
         driver.get(BASE + "TelaLogin.php");
         driver.findElement(By.id("login")).sendKeys("operador");
-        driver.findElement(By.id("senha")).sendKeys("Gs@Operador2026");
+        driver.findElement(By.id("senha")).sendKeys("Operador@2026");
         clicarEAguardar(By.id("entrar"));
 
         numero = "C" + System.currentTimeMillis();
