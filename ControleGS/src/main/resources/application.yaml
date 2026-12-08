@@ -4,7 +4,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/controleGS_db
     username: postgres
-    password: Carvalho@ptc50
+    password: suaSenha
   jpa:
     hibernate:
       ddl-auto: validate
