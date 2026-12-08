@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: ControleGS
+  datasource:
+    url: jdbc:postgresql://localhost:5432/controleGS_db
+    username: postgres
+    password: Carvalho@ptc50
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
