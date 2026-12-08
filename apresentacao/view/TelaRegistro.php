@@ -15,12 +15,10 @@ if (isset($_POST['numeroLote'])) {
     $numeroLote = $_POST['numeroLote'];
     [$status, $resposta] = chamarApi('POST', '/etapa/registrar', [
         'numeroLote' => $numeroLote,
-        'descricao' => $_POST['descricao'] ?? '',
         'estacao' => $_POST['estacao'] ?? '',
         'peneira' => $_POST['peneiraEtapa'] ?? '',
         'resultado' => $_POST['resultado'] ?? '',
         'idTulha' => $_POST['tulha'] ?? '',
-        'rota' => $_POST['rota'] ?? '',
         'idUsuario' => $_SESSION['usuario']['id'],
     ]);
     if ($status === 200) {
@@ -135,8 +133,6 @@ function valor($campo, $indice = null)
 
         <form method="post" action="TelaRegistro.php">
             <input type="hidden" name="numeroLote" value="<?= htmlspecialchars($lote['numero']) ?>">
-            <label for="descricao">Etapa</label>
-            <input type="text" id="descricao" name="descricao" maxlength="100">
             <label for="estacao">Estação</label>
             <select id="estacao" name="estacao">
                 <option value="">Selecione</option>
@@ -164,8 +160,6 @@ function valor($campo, $indice = null)
                 <option value="REV">REV - reventilar</option>
                 <option value="REC">REC - recatar</option>
             </select>
-            <label for="rota">Rota de retrabalho</label>
-            <input type="text" id="rota" name="rota" maxlength="100">
             <button type="submit" id="registrar">Registrar etapa</button>
         </form>
 

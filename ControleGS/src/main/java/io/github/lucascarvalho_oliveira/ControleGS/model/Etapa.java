@@ -51,8 +51,7 @@ public class Etapa {
     private Usuario usuario;
 
     public boolean validar() {
-        return descricao != null && !descricao.isBlank()
-                && peneira != null && !peneira.isBlank()
+        return peneira != null && !peneira.isBlank()
                 && estacao != null
                 && resultado != null
                 && tulha != null

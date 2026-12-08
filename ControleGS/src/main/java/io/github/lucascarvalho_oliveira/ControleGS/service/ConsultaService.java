@@ -53,18 +53,12 @@ public class ConsultaService {
 
         List<EtapaRespostaDto> timeline = new ArrayList<>();
         for (Etapa etapa : repositoryEtapa.listarPorLote(lote.getId())) {
-            String rota = "";
-            if (etapa.getRota() != null) {
-                rota = etapa.getRota();
-            }
             timeline.add(new EtapaRespostaDto(
                     etapa.getDataHora().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")),
-                    etapa.getDescricao(),
                     etapa.getEstacao(),
                     etapa.getPeneira(),
-                    etapa.getTulha().getCodigo(),
+                    etapa.getTulha().getCodigo() + " - " + etapa.getTulha().getDescricao(),
                     etapa.getResultado(),
-                    rota,
                     etapa.getUsuario().getNome()));
         }
         return timeline;

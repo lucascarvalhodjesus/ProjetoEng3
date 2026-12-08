@@ -96,16 +96,12 @@ public class RegistroService {
     @Transactional
     public RespostaDto registrarEtapa(EtapaRequestDto dto) {
         Etapa etapa = new Etapa();
-        etapa.setDescricao(dto.descricao().trim());
         etapa.setPeneira(dto.peneira().trim());
         etapa.setEstacao(Estacao.valueOf(dto.estacao()));
         etapa.setResultado(Resultado.valueOf(dto.resultado()));
         etapa.setTulha(repositoryTulha.findById(adapter.paraValor(dto.idTulha())).orElse(null));
         etapa.setUsuario(serviceUsuario.buscarUsuario(dto.idUsuario()));
         etapa.setDataHora(LocalDateTime.now());
-        if (!dto.rota().isBlank()) {
-            etapa.setRota(dto.rota().trim());
-        }
 
         if (!etapa.validar()) {
             throw new RegraNegocioException("Preencha os campos obrigatórios");

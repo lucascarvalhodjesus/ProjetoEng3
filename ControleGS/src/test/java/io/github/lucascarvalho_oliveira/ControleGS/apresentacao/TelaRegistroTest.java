@@ -73,11 +73,11 @@ class TelaRegistroTest {
         abrirTelaRegistro();
         String numero = abrirLoteNovo("E");
 
-        registrarEtapa("Entrada no peneirão", "PENEIRAO", "OK", "");
+        registrarEtapa("PENEIRAO", "OK");
 
         assertEquals("Etapa registrada.", driver.findElement(By.id("sucesso")).getText());
         assertEquals("EM_PENEIRAMENTO", driver.findElement(By.id("situacao")).getText());
-        assertTrue(driver.findElement(By.id("timeline")).getText().contains("Entrada no peneirão"));
+        assertTrue(driver.findElement(By.id("timeline")).getText().contains("PENEIRAO"));
     }
 
     @Test
@@ -85,18 +85,18 @@ class TelaRegistroTest {
         abrirTelaRegistro();
         abrirLoteNovo("M");
 
-        registrarEtapa("Classificação na mesa", "MESA", "OK", "");
+        registrarEtapa("MESA", "OK");
 
         assertEquals("Lote não está nessa estação.", driver.findElement(By.id("erro")).getText());
         assertEquals("RECEBIDO", driver.findElement(By.id("situacao")).getText());
     }
 
     @Test
-    void etapaSemDescricaoMostraErro() {
+    void etapaSemEstacaoMostraErro() {
         abrirTelaRegistro();
         abrirLoteNovo("V");
 
-        registrarEtapa("", "PENEIRAO", "OK", "");
+        registrarEtapa("", "OK");
 
         assertEquals("Preencha os campos obrigatórios.", driver.findElement(By.id("erro")).getText());
     }
@@ -105,18 +105,18 @@ class TelaRegistroTest {
     void retrabalhoVoltaParaMesaEOkArquivaLote() {
         abrirTelaRegistro();
         abrirLoteNovo("F");
-        registrarEtapa("Entrada no peneirão", "PENEIRAO", "OK", "");
-        registrarEtapa("Peneiramento concluído", "PENEIRAO", "OK", "");
-        registrarEtapa("Classificação na mesa", "MESA", "OK", "");
+        registrarEtapa("PENEIRAO", "OK");
+        registrarEtapa("PENEIRAO", "OK");
+        registrarEtapa("MESA", "OK");
 
-        registrarEtapa("Classificação na eletrônica", "ELETRONICA", "REV", "Reventilar na mesa 2");
+        registrarEtapa("ELETRONICA", "REV");
 
         assertEquals("EM_CLASSIFICACAO_MESA", driver.findElement(By.id("situacao")).getText());
         assertEquals("1", driver.findElement(By.id("retrabalhos")).getText());
-        assertTrue(driver.findElement(By.id("timeline")).getText().contains("Reventilar na mesa 2"));
+        assertTrue(driver.findElement(By.id("timeline")).getText().contains("REV"));
 
-        registrarEtapa("Reclassificação na mesa", "MESA", "OK", "");
-        registrarEtapa("Classificação na eletrônica", "ELETRONICA", "OK", "");
+        registrarEtapa("MESA", "OK");
+        registrarEtapa("ELETRONICA", "OK");
 
         assertEquals("ARQUIVADO", driver.findElement(By.id("situacao")).getText());
     }
@@ -129,12 +129,10 @@ class TelaRegistroTest {
         return numero;
     }
 
-    private void registrarEtapa(String descricao, String estacao, String resultado, String rota) {
-        driver.findElement(By.id("descricao")).sendKeys(descricao);
+    private void registrarEtapa(String estacao, String resultado) {
         new Select(driver.findElement(By.id("estacao"))).selectByValue(estacao);
         new Select(driver.findElement(By.id("tulha"))).selectByIndex(1);
         new Select(driver.findElement(By.id("resultado"))).selectByValue(resultado);
-        driver.findElement(By.id("rota")).sendKeys(rota);
         clicarEAguardar(By.id("registrar"));
     }
 

@@ -78,7 +78,7 @@ class TelaConsultaTest {
 
         clicarEAguardar(By.cssSelector("#lotes a"));
 
-        assertTrue(driver.findElement(By.id("timeline")).getText().contains("Entrada no peneirão"));
+        assertTrue(driver.findElement(By.id("timeline")).getText().contains("PENEIRAO"));
     }
 
     @Test
@@ -119,7 +119,6 @@ class TelaConsultaTest {
         clicarEAguardar(By.id("cadastrar"));
         driver.findElement(By.id("buscaLote")).sendKeys(numero);
         clicarEAguardar(By.id("buscar"));
-        driver.findElement(By.id("descricao")).sendKeys("Entrada no peneirão");
         new Select(driver.findElement(By.id("estacao"))).selectByValue("PENEIRAO");
         new Select(driver.findElement(By.id("tulha"))).selectByIndex(1);
         new Select(driver.findElement(By.id("resultado"))).selectByValue("OK");
